@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kathleen Jogno | Quiet Automations for Service Businesses</title>
+  <meta name="description" content="Small, practical automations for owner-led service businesses in the US, Europe, and Australia. Stop losing leads to slow follow-ups and manual admin work.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="wordmark">Kathleen Jogno</a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#leaks">What leaks</a>
+        <a href="#estimator">Estimate impact</a>
+        <a href="#process">How it works</a>
+        <a href="#audit" class="nav-cta">Free 3-min audit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1 class="hero-title">Keep the leads you already paid for.</h1>
+        <p class="hero-lead">
+          Small, practical automations for service businesses without an in-house tech team. Faster replies, fewer dropped quotes, and less manual chasing.
+        </p>
+        <div class="hero-action">
+          <a href="#audit" class="btn-primary">Request a free 3-min video audit</a>
+        </div>
+
+        <div class="workbench" id="leaks" aria-label="Interactive workflow comparison">
+          <div class="workbench-head">
+            <div class="segmented-control" role="tablist" aria-label="Choose an everyday leak">
+              <button type="button" role="tab" aria-selected="true" class="tab-item is-active" data-scenario="after-hours">
+                After-hours quote form
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="tab-item" data-scenario="cold-quotes">
+                Quotes sitting in inbox
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="tab-item" data-scenario="reviews">
+                Unanswered Google reviews
+              </button>
+            </div>
+          </div>
+
+          <div class="workbench-grid" id="scenarioPanel" role="tabpanel">
+            <div class="compare-col compare-before">
+              <div class="compare-label">Without a system</div>
+              <ol class="timeline" id="beforeTimeline"></ol>
+              <p class="compare-outcome" id="beforeOutcome"></p>
+            </div>
+            <div class="compare-col compare-after">
+              <div class="compare-label compare-label-good">With a quiet plug-in fix</div>
+              <ol class="timeline" id="afterTimeline"></ol>
+              <p class="compare-outcome compare-outcome-good" id="afterOutcome"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-band">
+      <div class="container editorial-grid">
+        <div class="editorial-copy">
+          <h2>Built for busy owners, not IT departments.</h2>
+          <p>
+            Most local and regional service companies do not need a brand-new website or a complicated software overhaul. You already have customers finding you on Google, through ads, or by word of mouth.
+          </p>
+          <p>
+            The quiet leaks happen between the first inquiry and the booked job: a form that sits overnight, a quote nobody remembers to follow up on, or a staff member copying the same details into three spreadsheets.
+          </p>
+          <p>
+            I build one small fix at a time that sits on top of the tools you already use, test it safely before your customers ever see it, and keep it running smoothly every month.
+          </p>
+        </div>
+        <figure class="editorial-figure">
+          <img
+            src="./assets/desk-editorial.jpg"
+            alt="A sunlit service business desk with printed work orders, a linen notebook, and morning coffee"
+            width="1280"
+            height="720"
+            loading="lazy"
+          >
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="estimator">
+      <div class="container">
+        <div class="estimator-layout">
+          <div class="estimator-intro">
+            <h2>See what one quiet leak costs each month.</h2>
+            <p>
+              Use your own rough numbers below. Even recovering a small share of slow or missed inquiries usually covers a starter fix in the first few weeks.
+            </p>
+            <div class="currency-row">
+              <label for="currencySelect" class="field-label">Currency</label>
+              <select id="currencySelect" class="select-input">
+                <option value="USD">US Dollar ($)</option>
+                <option value="GBP">British Pound (&pound;)</option>
+                <option value="EUR">Euro (&euro;)</option>
+                <option value="AUD">Australian Dollar (A$)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="estimator-controls">
+            <div class="slider-group">
+              <div class="slider-header">
+                <label for="missedInput" class="field-label">Slow or missed inquiries per week</label>
+                <output for="missedInput" id="missedValue" class="tabular-num">4</output>
+              </div>
+              <input type="range" id="missedInput" min="1" max="15" value="4" step="1">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <label for="jobValueInput" class="field-label">Average value of one booked job</label>
+                <output for="jobValueInput" id="jobValueOutput" class="tabular-num">$800</output>
+              </div>
+              <input type="range" id="jobValueInput" min="200" max="5000" value="800" step="100">
+            </div>
+
+            <div class="estimator-result">
+              <p class="result-caption">Conservative monthly revenue at risk (assuming 30% would book)</p>
+              <p class="result-figure tabular-num" id="monthlyLoss">$4,160</p>
+              <p class="result-note">
+                Based on <span id="weeklySummary" class="tabular-num">4</span> missed inquiries per week across 4.33 weeks.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="process">
+      <div class="container">
+        <h2>Start with a free 3-minute walkthrough, not a sales pitch.</h2>
+        <p class="section-intro">
+          Before you spend a dollar, you see the exact friction on your own site and how a small fix works in plain English.
+        </p>
+
+        <ol class="process-list">
+          <li class="process-row">
+            <h3>Send your website link</h3>
+            <p>
+              Drop your URL and work email below. No calendar links, no discovery call required, and no automated spam sequences.
+            </p>
+          </li>
+          <li class="process-row">
+            <h3>I check your customer flow by hand</h3>
+            <p>
+              I look at your quote form, mobile booking flow, and public Google reviews the same way a first-time customer would.
+            </p>
+          </li>
+          <li class="process-row">
+            <h3>Receive a private 3-minute screen recording</h3>
+            <p>
+              Within 48 business hours, you get a short video showing one concrete leak plus a working sandbox fix. Keep the idea for your own team, or hire me for a flat starter pilot.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Clear guardrails before we ever touch your tools.</h2>
+        <div class="split-list">
+          <div class="split-col">
+            <h3>Who I work best with</h3>
+            <ul class="plain-list">
+              <li>Owner-led service businesses in the US, Europe, and Australia (clinics, trades, home services, local firms).</li>
+              <li>Teams already getting inquiries from Google Maps, ads, or referrals with no in-house tech department.</li>
+              <li>Owners who want one practical fix first, then quiet monthly maintenance so it keeps working.</li>
+            </ul>
+          </div>
+          <div class="split-col">
+            <h3>How I protect your business</h3>
+            <ul class="plain-list">
+              <li>Every workflow is tested on a private sandbox before touching a single real customer.</li>
+              <li>Accounts and credentials stay under your business name, with hard monthly spend caps.</li>
+              <li>No generic website rebuilds, no pushy chatbots pretending to be human, and no lock-in contracts.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="audit">
+      <div class="container audit-layout">
+        <div class="audit-copy">
+          <h2>Request your free 3-minute video audit.</h2>
+          <p>
+            Tell me where to look. I will record a short, plain-English walkthrough of one workflow leak on your site and email you the private video link within 48 business hours.
+          </p>
+          <p class="audit-direct">
+            Prefer to email directly? Write to
+            <a href="mailto:jognokath@gmail.com?subject=Free%203-min%20workflow%20audit">jognokath@gmail.com</a>
+            with your website link.
+          </p>
+        </div>
+
+        <form class="audit-form" id="auditForm" novalidate>
+          <div class="form-field">
+            <label for="ownerName" class="field-label">Your name</label>
+            <input type="text" id="ownerName" name="ownerName" autocomplete="name" placeholder="Alex Rivera" required>
+          </div>
+
+          <div class="form-field">
+            <label for="businessUrl" class="field-label">Business website</label>
+            <input type="url" id="businessUrl" name="businessUrl" placeholder="https://yourbusiness.com" required>
+          </div>
+
+          <div class="form-field">
+            <label for="ownerEmail" class="field-label">Work email</label>
+            <input type="email" id="ownerEmail" name="ownerEmail" autocomplete="email" placeholder="alex@yourbusiness.com" required>
+          </div>
+
+          <div class="form-field">
+            <label for="mainLeak" class="field-label">Biggest time or lead headache (optional)</label>
+            <select id="mainLeak" name="mainLeak" class="select-input">
+              <option value="Slow replies to website inquiries">Slow replies to website inquiries</option>
+              <option value="Quotes going cold without follow-up">Quotes going cold without follow-up</option>
+              <option value="Unanswered Google reviews">Unanswered Google reviews</option>
+              <option value="Manual spreadsheet or PDF admin work">Manual spreadsheet or PDF admin work</option>
+              <option value="Not sure yet, spot the biggest leak">Not sure yet, spot the biggest leak</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full">Send my audit request</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite">
+            Opens your email app with everything pre-filled. Zero spam, no sales call required.
+          </p>
+          <button type="button" class="copy-fallback" id="copyRequestBtn" hidden>
+            Copy request text instead
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <h2>Common questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Is the 3-minute video audit actually free?</summary>
+            <p>
+              Yes. Recording a short walkthrough is the fastest way for you to see how I think and whether a small fix is even worth doing. If you decide not to hire me, you keep the video and ideas.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need to replace my current website or booking software?</summary>
+            <p>
+              No. Everything I build plugs into what you already run, such as your existing contact form, inbox, Google Sheets, calendar, or Google Business Profile.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>How does pricing work if I want you to build it?</summary>
+            <p>
+              Every engagement starts with one small, fixed-scope pilot for a single leak so you see results quickly. After that, you can either run it yourself or keep me on a simple monthly retainer to monitor, maintain, and add small improvements as your business grows.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>We have never hired a developer before. Will this be technical for my staff?</summary>
+            <p>
+              Not at all. Your team never sees code or complex dashboards. Everything arrives in plain English inside the tools they already check every day, like email, SMS, or a simple spreadsheet.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Kathleen Jogno. Independent automation engineer serving service businesses in the US, Europe, and Australia.</p>
+      <a href="mailto:jognokath@gmail.com">jognokath@gmail.com</a>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
