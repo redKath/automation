@@ -137,14 +137,34 @@ function setupHeaderScroll() {
   onScroll();
 }
 
+const GOOGLE_FORM_ACTION =
+  "https://docs.google.com/forms/d/e/1FAIpQLSc8TrH0yEgUEUDTlGTm4K3kJIyh0bsIk7gVJvpoEmULbT5A9Q/formResponse";
+
+const GOOGLE_FORM_FIELDS = {
+  name: "entry.291389334",
+  website: "entry.1646253013",
+  email: "entry.646049784",
+  leak: "entry.2025054255"
+};
+
 function setupAuditForm() {
   const form = document.getElementById("auditForm");
+  const submitBtn = document.getElementById("submitAuditBtn");
   const statusEl = document.getElementById("formStatus");
   const copyBtn = document.getElementById("copyRequestBtn");
   let lastBody = "";
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
+
+    // Silently ignore automated bot fills on hidden honeypot field
+    const honeypot = document.getElementById("companyFax");
+    if (honeypot && honeypot.value.trim() !== "") {
+      statusEl.textContent = "Received. I will email your 3-minute walkthrough within 48 business hours.";
+      form.reset();
+      return;
+    }
+
     const name = document.getElementById("ownerName").value.trim();
     const url = document.getElementById("businessUrl").value.trim();
     const email = document.getElementById("ownerEmail").value.trim();
@@ -156,21 +176,40 @@ function setupAuditForm() {
     }
 
     lastBody = [
-      `Hi Kathleen,`,
-      ``,
-      `I would like a free 3-minute workflow audit for my business.`,
       `Name: ${name}`,
       `Website: ${url}`,
       `Reply email: ${email}`,
       `Main headache: ${leak}`
     ].join("\n");
 
-    const subject = `Free 3-min workflow audit: ${url}`;
-    const mailtoUrl = `mailto:jognokath@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lastBody)}`;
+    const payload = new URLSearchParams();
+    payload.append(GOOGLE_FORM_FIELDS.name, name);
+    payload.append(GOOGLE_FORM_FIELDS.website, url);
+    payload.append(GOOGLE_FORM_FIELDS.email, email);
+    payload.append(GOOGLE_FORM_FIELDS.leak, leak);
 
-    window.location.href = mailtoUrl;
-    statusEl.textContent = "Your email draft should open now. If not, copy the text below and send it to jognokath@gmail.com.";
-    copyBtn.hidden = false;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+
+    try {
+      // Google Forms does not send CORS headers, so no-cors submits cleanly without browser errors
+      await fetch(GOOGLE_FORM_ACTION, {
+        method: "POST",
+        mode: "no-cors",
+        body: payload
+      });
+      statusEl.textContent =
+        "Received. I will email your private 3-minute walkthrough within 48 business hours.";
+      copyBtn.hidden = true;
+      form.reset();
+    } catch {
+      statusEl.textContent =
+        "Could not reach the form right now. Copy your details below and email jognokath@gmail.com.";
+      copyBtn.hidden = false;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Send my audit request";
+    }
   });
 
   copyBtn.addEventListener("click", async () => {

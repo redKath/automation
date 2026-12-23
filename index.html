@@ -208,6 +208,7 @@
         </div>
 
         <form class="audit-form" id="auditForm" novalidate>
+          <input type="text" id="companyFax" name="companyFax" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
           <div class="form-field">
             <label for="ownerName" class="field-label">Your name</label>
             <input type="text" id="ownerName" name="ownerName" autocomplete="name" placeholder="Alex Rivera" required>
@@ -234,9 +235,9 @@
             </select>
           </div>
 
-          <button type="submit" class="btn-primary btn-full">Send my audit request</button>
+          <button type="submit" class="btn-primary btn-full" id="submitAuditBtn">Send my audit request</button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite">
-            Opens your email app with everything pre-filled. Zero spam, no sales call required.
+            Goes straight to my inbox. Zero spam, no sales call required.
           </p>
           <button type="button" class="copy-fallback" id="copyRequestBtn" hidden>
             Copy request text instead
